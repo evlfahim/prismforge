@@ -29,6 +29,18 @@
       #debug-panel .tgt { padding: 1px 0; }
       #debug-panel .tgt.hit { color: #7dffb0; }
       #debug-panel .tgt.miss { color: #ff9a9a; }
+      #overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(7, 11, 22, 0.72); backdrop-filter: blur(2px); border-radius: 8px; z-index: 5; }
+      #overlay.hidden { display: none; }
+      #overlay .card { background: #0d1326; border: 1px solid #2a3a5e; border-radius: 12px; padding: 22px 28px; text-align: center; min-width: 280px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+      #overlay h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: 0.12em; }
+      #overlay.won h2 { color: #7dffb0; }
+      #overlay.lost h2 { color: #ff8a8a; }
+      #overlay .stats { display: flex; gap: 18px; justify-content: center; margin: 12px 0 16px; font-size: 13px; color: #9fb4d8; }
+      #overlay .stats b { color: #ffe27a; font-variant-numeric: tabular-nums; }
+      #overlay .actions { display: flex; gap: 10px; justify-content: center; }
+      #overlay button { background: #1a2542; color: #e8ecf8; border: 1px solid #2a3a5e; border-radius: 8px; padding: 8px 16px; font-size: 13px; cursor: pointer; }
+      #overlay button:hover { background: #243356; }
+      #overlay button.primary { background: #2a4a2a; border-color: #3f6a3f; color: #b8ffd0; }
       #help { padding: 6px 14px; font-size: 11px; color: #6f7fa8; background: #0d1326; border-top: 1px solid #1e2a4a; }
     </style>
   </head>
@@ -46,6 +58,21 @@
       <div id="stage">
         <canvas id="canvas" width="960" height="600"></canvas>
         <div id="debug-panel" class="hidden"></div>
+        <div id="overlay" class="hidden">
+          <div class="card">
+            <h2 id="overlay-title">WON</h2>
+            <div class="stats">
+              <span>Score <b id="overlay-score">0</b></span>
+              <span>Streak <b id="overlay-streak">0</b></span>
+              <span>Moves <b id="overlay-moves">0</b></span>
+            </div>
+            <div class="actions">
+              <button id="overlay-reset">Reset</button>
+              <button id="overlay-next" class="primary">Next level</button>
+            </div>
+          </div>
+        </div>
+
       </div>
       <div id="help">Click a prism to select &nbsp;•&nbsp; Drag: rotate &nbsp;•&nbsp; Wheel / ↑↓: fill &nbsp;•&nbsp; ←→: rotate &nbsp;•&nbsp; R: reset &nbsp;•&nbsp; D: debug &nbsp;•&nbsp; N: next level</div>
     </div>

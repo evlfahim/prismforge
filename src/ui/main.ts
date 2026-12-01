@@ -16,6 +16,13 @@ const hudMoves = document.querySelector<HTMLElement>('#hud-moves')!;
 const hudFill = document.querySelector<HTMLElement>('#hud-fill')!;
 const hudStatus = document.querySelector<HTMLElement>('#hud-status')!;
 const debugPanel = document.querySelector<HTMLElement>('#debug-panel')!;
+const overlay = document.querySelector<HTMLElement>('#overlay')!;
+const overlayTitle = document.querySelector<HTMLElement>('#overlay-title')!;
+const overlayScore = document.querySelector<HTMLElement>('#overlay-score')!;
+const overlayStreak = document.querySelector<HTMLElement>('#overlay-streak')!;
+const overlayMoves = document.querySelector<HTMLElement>('#overlay-moves')!;
+const overlayReset = document.querySelector<HTMLButtonElement>('#overlay-reset')!;
+const overlayNext = document.querySelector<HTMLButtonElement>('#overlay-next')!;
 
 const levels = builtInLevels();
 let levelIndex = 0;
@@ -37,6 +44,17 @@ function updateHud(): void {
   hudFill.textContent = sp ? `${Math.round(sp.fill * 100)}%` : '-';
   hudStatus.textContent = state.status;
   hudStatus.className = `status ${state.status}`;
+}
+
+function updateOverlay(): void {
+  if (state.status === 'playing') { overlay.classList.add('hidden'); return; }
+  overlay.classList.remove('hidden');
+  overlay.classList.toggle('won', state.status === 'won');
+  overlay.classList.toggle('lost', state.status === 'lost');
+  overlayTitle.textContent = state.status === 'won' ? 'LEVEL CLEAR' : 'BEAM LOST';
+  overlayScore.textContent = String(state.score);
+  overlayStreak.textContent = String(state.streak);
+  overlayMoves.textContent = String(state.moves);
 }
 
 function updateDebugPanel(): void {
@@ -68,6 +86,7 @@ function updateDebugPanel(): void {
 function draw(): void {
   renderToCanvas(canvas, level, state, { debug });
   updateHud();
+  updateOverlay();
   updateDebugPanel();
 }
 
@@ -108,6 +127,9 @@ function prevLevel(): void {
   selectedId = level.prisms[0]?.id ?? null;
   draw();
 }
+
+overlayReset.addEventListener('click', () => reset());
+overlayNext.addEventListener('click', () => nextLevel());
 
 /* ---------- pointer ---------- */
 

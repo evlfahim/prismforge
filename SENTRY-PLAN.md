@@ -36,6 +36,6 @@ Keep src/core pure and framework-free; expose a PrismForgeEngine API (loadLevel,
 - [x] 7. Add canvas renderer in src/ui/renderer.ts for beam, prisms, fill, and targets
 - [x] 8. Wire keyboard/pointer controls in src/ui/main.ts for rotate, fill, and reset
 - [x] 9. Add debug overlay showing beam path, fill level, and target status
-- [ ] 10. Add score/streak/move counter and win/lose overlay
+- [x] 10. Add score/streak/move counter and win/lose overlay
 - [ ] 11. Add level editor JSON loader and a few built-in levels
 - [ ] 12. Write README with run instructions and plugin wrapping notes
