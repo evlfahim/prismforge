@@ -11,3 +11,13 @@ export {
   fresnelTint,
   waterColor,
 } from './water';
+export {
+  createGame,
+  refreshGame,
+  rotatePrism,
+  setFill,
+  resetGame,
+  allTargetsHit,
+  SCORE_PER_TARGET,
+  STREAK_BONUS,
+} from './game';
