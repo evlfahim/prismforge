@@ -3,7 +3,7 @@
  */
 import {
   createGame, rotatePrism, setFill, resetGame, builtInLevels,
-  prismPolygon,
+  prismPolygon, buildDebugInfo,
 } from '../core';
 import type { Level, GameState, Prism, Vec2 } from '../core';
 import { renderToCanvas } from './renderer';
@@ -15,6 +15,7 @@ const hudStreak = document.querySelector<HTMLElement>('#hud-streak')!;
 const hudMoves = document.querySelector<HTMLElement>('#hud-moves')!;
 const hudFill = document.querySelector<HTMLElement>('#hud-fill')!;
 const hudStatus = document.querySelector<HTMLElement>('#hud-status')!;
+const debugPanel = document.querySelector<HTMLElement>('#debug-panel')!;
 
 const levels = builtInLevels();
 let levelIndex = 0;
@@ -38,9 +39,36 @@ function updateHud(): void {
   hudStatus.className = `status ${state.status}`;
 }
 
+function updateDebugPanel(): void {
+  if (!debug) { debugPanel.classList.add('hidden'); debugPanel.innerHTML = ''; return; }
+  debugPanel.classList.remove('hidden');
+  const info = buildDebugInfo(level, state);
+  const segs = info.segments.slice(0, 12).map((s) =>
+    `<div class="seg ${s.medium}">#${s.index} ${s.medium} len ${s.length.toFixed(1)}</div>`
+  ).join('');
+  const more = info.segments.length > 12 ? `<div class="seg">… +${info.segments.length - 12} more</div>` : '';
+  const prisms = info.prisms.map((p) =>
+    `<div class="row"><span>${p.id} (${p.shape})</span><b>${Math.round(p.fill * 100)}% · ${p.rotationDeg.toFixed(1)}°</b></div>`
+  ).join('');
+  const targets = info.targets.map((t) =>
+    `<div class="tgt ${t.hit ? 'hit' : 'miss'}">${t.hit ? '✓' : '✗'} ${t.id}</div>`
+  ).join('');
+  debugPanel.innerHTML = `
+    <h3>Debug</h3>
+    <div class="row"><span>beam length</span><b>${info.beamLength.toFixed(1)}</b></div>
+    <div class="row"><span>energy</span><b>${info.energy.toFixed(3)}</b></div>
+    <div class="row"><span>stopped</span><b>${info.stoppedReason}</b></div>
+    <div class="row"><span>segments</span><b>${info.segmentCount}</b></div>
+    <h3>Beam path</h3>${segs}${more}
+    <h3>Prisms</h3>${prisms}
+    <h3>Targets (${info.targets.filter(t=>t.hit).length}/${info.targets.length})</h3>${targets}
+  `;
+}
+
 function draw(): void {
   renderToCanvas(canvas, level, state, { debug });
   updateHud();
+  updateDebugPanel();
 }
 
 function apply(result: { state: GameState; level: Level }): void {

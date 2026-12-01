@@ -21,3 +21,5 @@ export {
   SCORE_PER_TARGET,
   STREAK_BONUS,
 } from './game';
+export { buildDebugInfo } from './debug';
+export type { DebugInfo, SegmentDebug, PrismDebug, TargetDebug } from './debug';

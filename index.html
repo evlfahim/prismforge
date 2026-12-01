@@ -18,6 +18,17 @@
       #hud .status.playing { color: #9fb4d8; }
       #stage { flex: 1; display: flex; align-items: center; justify-content: center; }
       canvas { background: #0b1020; border: 1px solid #1e2a4a; border-radius: 8px; cursor: crosshair; touch-action: none; }
+      #stage { position: relative; }
+      #debug-panel { position: absolute; top: 12px; right: 12px; max-width: 320px; max-height: calc(100% - 24px); overflow: auto; background: rgba(10, 16, 34, 0.92); border: 1px solid #2a3a5e; border-radius: 8px; padding: 10px 12px; font-size: 11px; font-family: ui-monospace, monospace; color: #cfe0ff; pointer-events: none; }
+      #debug-panel.hidden { display: none; }
+      #debug-panel h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.1em; color: #9fd0ff; text-transform: uppercase; }
+      #debug-panel .row { display: flex; justify-content: space-between; gap: 12px; padding: 1px 0; }
+      #debug-panel .row b { color: #ffe27a; font-variant-numeric: tabular-nums; }
+      #debug-panel .seg { color: #9fb4d8; }
+      #debug-panel .seg.water { color: #7fd0ff; }
+      #debug-panel .tgt { padding: 1px 0; }
+      #debug-panel .tgt.hit { color: #7dffb0; }
+      #debug-panel .tgt.miss { color: #ff9a9a; }
       #help { padding: 6px 14px; font-size: 11px; color: #6f7fa8; background: #0d1326; border-top: 1px solid #1e2a4a; }
     </style>
   </head>
@@ -32,7 +43,10 @@
         <span class="stat">Fill <b id="hud-fill">-</b></span>
         <span class="status playing" id="hud-status">playing</span>
       </div>
-      <div id="stage"><canvas id="canvas" width="960" height="600"></canvas></div>
+      <div id="stage">
+        <canvas id="canvas" width="960" height="600"></canvas>
+        <div id="debug-panel" class="hidden"></div>
+      </div>
       <div id="help">Click a prism to select &nbsp;•&nbsp; Drag: rotate &nbsp;•&nbsp; Wheel / ↑↓: fill &nbsp;•&nbsp; ←→: rotate &nbsp;•&nbsp; R: reset &nbsp;•&nbsp; D: debug &nbsp;•&nbsp; N: next level</div>
     </div>
     <script type="module" src="/src/ui/main.ts"></script>
