@@ -40,6 +40,6 @@ Keep src/core pure and framework-free; expose a PrismForgeEngine API (loadLevel,
 - [x] 11. Add level editor JSON loader and a few built-in levels
 - [x] 12. Write README with run instructions and plugin wrapping notes
 - [x] 13. Wire water.ts into optics.ts/renderer.ts (use absorptionCoefficient, fresnelTint, opticalPathLength for beam color/path) and remove the unused re-export
-- [ ] 14. Make prisms/id/name/seed optional in parseLevel to match the README, or fix the README to match the loader
+- [x] 14. Make prisms/id/name/seed optional in parseLevel to match the README, or fix the README to match the loader
 - [ ] 15. Start levels in 'playing' status until the beam is resolved (or only show win/lose after a player action)
 - [ ] 16. Replace smoke.test.ts with a real core smoke test and add at least one DOM/canvas UI test

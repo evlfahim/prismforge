@@ -44,7 +44,7 @@ function parsePrism(v: unknown, i: number): Prism {
   const fill = num(v.fill ?? 0.5, `${path}.fill`);
   if (fill < 0 || fill > 1) fail(`${path}.fill must be in [0,1]`);
   const prism: Prism = {
-    id: str(v.id, `${path}.id`),
+    id: typeof v.id === 'string' && v.id ? v.id : `prism-${i}`,
     x: num(v.x, `${path}.x`),
     y: num(v.y, `${path}.y`),
     rotation: typeof v.rotation === 'number' && Number.isFinite(v.rotation) ? v.rotation : 0,
@@ -110,7 +110,7 @@ export function parseLevel(raw: unknown): Level {
   if (width <= 0 || height <= 0) fail('width/height must be > 0');
   const sources = arr(raw.sources, 'sources').map(parseSource);
   const targets = arr(raw.targets, 'targets').map(parseTarget);
-  const prisms = arr(raw.prisms, 'prisms').map(parsePrism);
+  const prisms = Array.isArray(raw.prisms) ? raw.prisms.map(parsePrism) : [];
   const obstacles = Array.isArray(raw.obstacles) ? raw.obstacles.map(parseObstacle) : [];
   if (sources.length === 0) fail('level must have at least one source');
   if (targets.length === 0) fail('level must have at least one target');
@@ -119,9 +119,10 @@ export function parseLevel(raw: unknown): Level {
     if (ids.has(e.id)) fail(`duplicate id "${e.id}"`);
     ids.add(e.id);
   }
+  const id = typeof raw.id === 'string' && raw.id ? raw.id : 'level';
   return {
-    id: str(raw.id, 'id'),
-    name: typeof raw.name === 'string' && raw.name ? raw.name : str(raw.id, 'id'),
+    id,
+    name: typeof raw.name === 'string' && raw.name ? raw.name : id,
     seed: typeof raw.seed === 'number' && Number.isFinite(raw.seed) ? raw.seed : 0,
     width,
     height,

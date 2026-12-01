@@ -48,3 +48,26 @@ describe('built-in JSON levels', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 });
+
+describe('optional fields', () => {
+  it('allows missing prisms, id, name, seed', () => {
+    const lvl = parseLevel({
+      width: 10, height: 10,
+      sources: [{ id: 's', x: 0, y: 0 }],
+      targets: [{ id: 't', x: 1, y: 1, radius: 5 }],
+    });
+    expect(lvl.prisms).toEqual([]);
+    expect(lvl.id).toBe('level');
+    expect(lvl.name).toBe('level');
+    expect(lvl.seed).toBe(0);
+  });
+  it('auto-generates prism ids when missing', () => {
+    const lvl = parseLevel({
+      width: 10, height: 10,
+      sources: [{ id: 's', x: 0, y: 0 }],
+      targets: [{ id: 't', x: 1, y: 1, radius: 5 }],
+      prisms: [{ x: 1, y: 1, shape: 'rectangle', width: 5, height: 5 }],
+    });
+    expect(lvl.prisms[0].id).toBe('prism-0');
+  });
+});
