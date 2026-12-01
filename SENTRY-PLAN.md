@@ -34,7 +34,7 @@ Keep src/core pure and framework-free; expose a PrismForgeEngine API (loadLevel,
 - [x] 5. Add water fill-level model and optical effect in src/core/water.ts; run npm test
 - [x] 6. Implement target hit detection and win/lose state in src/core/game.ts; run npm test
 - [x] 7. Add canvas renderer in src/ui/renderer.ts for beam, prisms, fill, and targets
-- [ ] 8. Wire keyboard/pointer controls in src/ui/main.ts for rotate, fill, and reset
+- [x] 8. Wire keyboard/pointer controls in src/ui/main.ts for rotate, fill, and reset
 - [ ] 9. Add debug overlay showing beam path, fill level, and target status
 - [ ] 10. Add score/streak/move counter and win/lose overlay
 - [ ] 11. Add level editor JSON loader and a few built-in levels
