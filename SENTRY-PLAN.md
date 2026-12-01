@@ -38,4 +38,4 @@ Keep src/core pure and framework-free; expose a PrismForgeEngine API (loadLevel,
 - [x] 9. Add debug overlay showing beam path, fill level, and target status
 - [x] 10. Add score/streak/move counter and win/lose overlay
 - [x] 11. Add level editor JSON loader and a few built-in levels
-- [ ] 12. Write README with run instructions and plugin wrapping notes
+- [x] 12. Write README with run instructions and plugin wrapping notes
