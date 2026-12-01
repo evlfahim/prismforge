@@ -119,7 +119,8 @@ export function absorptionCoefficient(p: Prism): number {
   const fill = clampFill(p.fill);
   if (fill <= 0) return 0;
   // More water => more absorption; capped to keep beams visible.
-  return 0.02 + 0.05 * fill;
+  // Coefficient is per world unit (world units ~100px).
+  return 0.0002 + 0.0005 * fill;
 }
 
 /** Fresnel-ish tint: lerp beam color toward water blue as fill rises. */

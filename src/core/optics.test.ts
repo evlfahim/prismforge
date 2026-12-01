@@ -104,3 +104,15 @@ describe('optics', () => {
     expect(beam.segments.every((s) => s.medium === 'air')).toBe(true);
   });
 });
+
+describe('water-wired optics', () => {
+  it('tints water segments via fresnelTint and loses energy via absorption', () => {
+    const level = baseLevel({ prisms: [rectPrism({ fill: 1 })] });
+    const beam = traceBeam(level);
+    const waterSeg = beam.segments.find((s) => s.medium === 'water');
+    expect(waterSeg).toBeDefined();
+    expect(waterSeg!.color).not.toBe('#ffffff');
+    expect(waterSeg!.color).toMatch(/^#[0-9a-f]{6}$/);
+    expect(beam.energy).toBeLessThan(1);
+  });
+});

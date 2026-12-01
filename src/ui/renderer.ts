@@ -5,7 +5,7 @@
  */
 import type { Level, GameState, Prism, Vec2 } from '../core/types';
 import { prismPolygon, waterRegion, waterSurface } from '../core/optics';
-import { waterColor, fresnelTint } from '../core/water';
+import { waterColor, opticalPathLength } from '../core/water';
 
 export interface RenderOptions {
   /** Scale factor from world units to canvas pixels. Default 1. */
@@ -33,12 +33,17 @@ function drawPrism(ctx: CanvasRenderingContext2D, p: Prism): void {
   ctx.strokeStyle = 'rgba(220, 235, 255, 0.85)';
   ctx.stroke();
 
-  // water fill
+  // water fill (alpha scaled by optical path length)
   const water = waterRegion(p);
   if (water.length >= 3) {
     pathPolygon(ctx, water);
     ctx.fillStyle = waterColor(p);
     ctx.fill();
+    const pathLen = opticalPathLength(p);
+    if (pathLen > 0) {
+      ctx.fillStyle = `rgba(120, 200, 255, ${(0.12 * Math.min(1, pathLen / p.height)).toFixed(3)})`;
+      ctx.fill();
+    }
   }
 
   // water surface line
@@ -119,7 +124,7 @@ function drawBeam(ctx: CanvasRenderingContext2D, level: Level, state: GameState 
   if (!beam) return;
   const hitSet = new Set(beam.hitTargetIds);
   for (const seg of beam.segments) {
-    const tint = seg.medium === 'water' ? '#7fd0ff' : seg.color;
+    const tint = seg.color;
     // outer glow
     ctx.beginPath();
     ctx.moveTo(seg.from.x, seg.from.y);
@@ -216,5 +221,3 @@ export function renderToCanvas(
   render(ctx, level, state, options);
 }
 
-/** Tint helper re-exported for UI use. */
-export { fresnelTint };

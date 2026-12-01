@@ -3,6 +3,13 @@
  * No DOM — safe to import anywhere.
  */
 import type { Level, Prism, Source, Target, Vec2, BeamState, BeamSegment } from './types';
+import {
+  waterRegionLocal as waterRegionLocalFromWater,
+  waterSurface as waterSurfaceFromWater,
+  absorptionCoefficient,
+  fresnelTint,
+  clampFill,
+} from './water';
 
 export const N_AIR = 1.0;
 export const N_WATER = 1.33;
@@ -63,25 +70,7 @@ export function prismPolygon(p: Prism): Vec2[] {
 
 /** Local-space water region (polygon clipped by fill line). */
 function waterRegionLocal(p: Prism): Vec2[] {
-  if (p.fill <= 0) return [];
-  const hh = p.height / 2;
-  const c = hh - p.fill * p.height; // local y of water surface (down is +y)
-  const poly = localVertices(p);
-  if (p.fill >= 1) return poly;
-  // Sutherland–Hodgman clip against y >= c
-  const out: Vec2[] = [];
-  for (let i = 0; i < poly.length; i++) {
-    const a = poly[i];
-    const b = poly[(i + 1) % poly.length];
-    const aIn = a.y >= c - EPS;
-    const bIn = b.y >= c - EPS;
-    if (aIn) out.push(a);
-    if (aIn !== bIn) {
-      const t = (c - a.y) / (b.y - a.y);
-      out.push({ x: a.x + (b.x - a.x) * t, y: c });
-    }
-  }
-  return out;
+  return waterRegionLocalFromWater(p);
 }
 
 /** World-space water region polygon (empty if fill <= 0). */
@@ -91,23 +80,7 @@ export function waterRegion(p: Prism): Vec2[] {
 
 /** World-space water surface segment (empty if fill <= 0 or >= 1). */
 export function waterSurface(p: Prism): { a: Vec2; b: Vec2 } | null {
-  if (p.fill <= 0 || p.fill >= 1) return null;
-  const hh = p.height / 2;
-  const c = hh - p.fill * p.height;
-  const poly = localVertices(p);
-  const xs: number[] = [];
-  for (let i = 0; i < poly.length; i++) {
-    const a = poly[i];
-    const b = poly[(i + 1) % poly.length];
-    if ((a.y - c) * (b.y - c) < 0) {
-      const t = (c - a.y) / (b.y - a.y);
-      xs.push(a.x + (b.x - a.x) * t);
-    }
-  }
-  if (xs.length < 2) return null;
-  const minX = Math.min(...xs);
-  const maxX = Math.max(...xs);
-  return { a: toWorld(p, { x: minX, y: c }), b: toWorld(p, { x: maxX, y: c }) };
+  return waterSurfaceFromWater(p);
 }
 
 function pointInPolygon(pt: Vec2, poly: Vec2[]): boolean {
@@ -127,12 +100,19 @@ function mediumAt(level: Level, pt: Vec2): 'air' | 'water' {
     if (pointInPolygon(pt, prismPolygon(p))) {
       const local = toLocal(p, pt);
       const hh = p.height / 2;
-      const c = hh - p.fill * p.height;
-      if (p.fill > 0 && local.y >= c - EPS) return 'water';
+      const c = hh - clampFill(p.fill) * p.height;
+      if (clampFill(p.fill) > 0 && local.y >= c - EPS) return 'water';
       return 'air';
     }
   }
   return 'air';
+}
+
+function prismAt(level: Level, pt: Vec2): Prism | null {
+  for (const p of level.prisms) {
+    if (pointInPolygon(pt, prismPolygon(p))) return p;
+  }
+  return null;
 }
 
 /* ---------- intersections ---------- */
@@ -303,8 +283,16 @@ export function traceBeam(level: Level, source?: Source): BeamState {
     }
 
     const end = { x: pos.x + dir.x * bestT, y: pos.y + dir.y * bestT };
-    segments.push({ from: { ...pos }, to: { ...end }, medium, color: src.color });
-    energy -= ENERGY_PER_SEGMENT;
+    const segLen = Math.hypot(end.x - pos.x, end.y - pos.y);
+    const segMid = { x: (pos.x + end.x) / 2, y: (pos.y + end.y) / 2 };
+    const segPrism = medium === 'water' ? prismAt(level, segMid) : null;
+    const segColor = segPrism ? fresnelTint(segPrism, src.color) : src.color;
+    segments.push({ from: { ...pos }, to: { ...end }, medium, color: segColor });
+    if (medium === 'water' && segPrism) {
+      energy -= absorptionCoefficient(segPrism) * segLen;
+    } else {
+      energy -= ENERGY_PER_SEGMENT;
+    }
 
     if (bestKind === 'target' && bestTarget) {
       hitTargetIds.push(bestTarget.id);
