@@ -1,0 +1,19 @@
+{
+  "id": "water-gate",
+  "name": "Water Gate",
+  "seed": 0,
+  "width": 960,
+  "height": 600,
+  "sources": [{ "id": "src-0", "x": 40, "y": 120, "angle": 0.35, "color": "#ffe9a8" }],
+  "targets": [
+    { "id": "tgt-0", "x": 900, "y": 480, "radius": 18, "hit": false },
+    { "id": "tgt-1", "x": 900, "y": 120, "radius": 18, "hit": false }
+  ],
+  "prisms": [
+    { "id": "prism-0", "x": 380, "y": 300, "rotation": 0.2, "shape": "trapezoid", "width": 110, "height": 90, "fill": 0.8, "topWidth": 55 },
+    { "id": "prism-1", "x": 640, "y": 300, "rotation": -0.5, "shape": "rectangle", "width": 60, "height": 130, "fill": 0.4 }
+  ],
+  "obstacles": [
+    { "id": "obs-0", "x": 500, "y": 120, "width": 24, "height": 90, "rotation": 0.2 }
+  ]
+}

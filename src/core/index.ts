@@ -1,5 +1,6 @@
 export * from './types';
 export * from './levels';
+export { parseLevel, parseLevelJson, loadLevelFromUrl, LevelParseError } from './loader';
 export * from './optics';
 export {
   clampFill,

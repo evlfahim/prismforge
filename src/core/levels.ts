@@ -107,3 +107,18 @@ export function generateLevel(seed: number, opts: GenerateOptions = {}): Level {
 export function builtInLevels(): Level[] {
   return [1, 2, 3, 42, 1337].map((s) => generateLevel(s));
 }
+
+/** Built-in JSON levels (editor-authored). */
+import prismTrio from '../levels/prism-trio.json';
+import waterGate from '../levels/water-gate.json';
+import doublePrism from '../levels/double-prism.json';
+import { parseLevel } from './loader';
+
+export function builtInJsonLevels(): Level[] {
+  return [prismTrio, waterGate, doublePrism].map((raw) => parseLevel(raw));
+}
+
+/** All built-in levels: JSON editor levels first, then seeded. */
+export function allBuiltInLevels(): Level[] {
+  return [...builtInJsonLevels(), ...builtInLevels()];
+}

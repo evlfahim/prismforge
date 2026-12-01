@@ -2,7 +2,7 @@
  * PrismForge UI entry: wires keyboard/pointer controls to the pure core.
  */
 import {
-  createGame, rotatePrism, setFill, resetGame, builtInLevels,
+  createGame, rotatePrism, setFill, resetGame, allBuiltInLevels,
   prismPolygon, buildDebugInfo,
 } from '../core';
 import type { Level, GameState, Prism, Vec2 } from '../core';
@@ -24,7 +24,7 @@ const overlayMoves = document.querySelector<HTMLElement>('#overlay-moves')!;
 const overlayReset = document.querySelector<HTMLButtonElement>('#overlay-reset')!;
 const overlayNext = document.querySelector<HTMLButtonElement>('#overlay-next')!;
 
-const levels = builtInLevels();
+const levels = allBuiltInLevels();
 let levelIndex = 0;
 let level: Level = levels[levelIndex];
 let state: GameState = createGame(level);

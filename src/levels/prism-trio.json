@@ -1,0 +1,15 @@
+{
+  "id": "prism-trio",
+  "name": "Prism Trio",
+  "seed": 0,
+  "width": 960,
+  "height": 600,
+  "sources": [{ "id": "src-0", "x": 40, "y": 300, "angle": 0, "color": "#ffffff" }],
+  "targets": [{ "id": "tgt-0", "x": 900, "y": 300, "radius": 20, "hit": false }],
+  "prisms": [
+    { "id": "prism-0", "x": 320, "y": 300, "rotation": 0, "shape": "triangle", "width": 90, "height": 90, "fill": 0.6 },
+    { "id": "prism-1", "x": 560, "y": 200, "rotation": 0.4, "shape": "rectangle", "width": 70, "height": 110, "fill": 0.5 },
+    { "id": "prism-2", "x": 560, "y": 420, "rotation": -0.3, "shape": "trapezoid", "width": 100, "height": 80, "fill": 0.7, "topWidth": 50 }
+  ],
+  "obstacles": []
+}
