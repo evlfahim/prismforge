@@ -28,7 +28,7 @@ Keep src/core pure and framework-free; expose a PrismForgeEngine API (loadLevel,
 
 ## Steps
 - [x] 1. Scaffold Vite+TypeScript app and add Vitest; run npm test
-- [ ] 2. Add src/core/types.ts for levels, prisms, sources, targets, and beam state
+- [x] 2. Add src/core/types.ts for levels, prisms, sources, targets, and beam state
 - [ ] 3. Implement deterministic seeded level generator in src/core/levels.ts; run npm test
 - [ ] 4. Implement ray stepping and refraction in src/core/optics.ts; run npm test
 - [ ] 5. Add water fill-level model and optical effect in src/core/water.ts; run npm test

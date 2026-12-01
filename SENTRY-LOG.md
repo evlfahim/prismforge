@@ -1,0 +1,1 @@
+- 2026-12-01 14:57 Step 1 done: Scaffolded Vite+TypeScript app (vanilla-ts template) into the repo root, preserved the project .gitignore, replaced scaffold boilerplate with a minimal PrismForge entry (index.html, src/ui/main.ts, src/core/index.ts), added Vitest with a smoke test, and verified `npm test` (1 passed) and `npm run build` both succeed.
