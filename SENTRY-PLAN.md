@@ -27,7 +27,7 @@ Plain web app: TypeScript + Vite + Canvas 2D, Vitest for tests, no paid services
 Keep src/core pure and framework-free; expose a PrismForgeEngine API (loadLevel, setFill, rotatePrism, step, renderState) that a browser extension, game shell, or npm package can import and drive with its own UI
 
 ## Steps
-- [ ] 1. Scaffold Vite+TypeScript app and add Vitest; run npm test
+- [x] 1. Scaffold Vite+TypeScript app and add Vitest; run npm test
 - [ ] 2. Add src/core/types.ts for levels, prisms, sources, targets, and beam state
 - [ ] 3. Implement deterministic seeded level generator in src/core/levels.ts; run npm test
 - [ ] 4. Implement ray stepping and refraction in src/core/optics.ts; run npm test
