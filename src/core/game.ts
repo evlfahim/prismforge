@@ -24,17 +24,17 @@ function computeScore(level: Level, beam: BeamState, streak: number): number {
   return base + bonus;
 }
 
-/** Create a fresh game state for a level (beam traced immediately). */
+/** Create a fresh game state for a level. Beam is traced immediately but the
+ * level starts in 'playing' status until the player takes an action. */
 export function createGame(level: Level): GameState {
   const beam = traceBeam(level);
-  const status = statusFor(level, beam);
   return {
     levelId: level.id,
     beam,
     moves: 0,
     streak: 0,
     score: computeScore(level, beam, 0),
-    status,
+    status: 'playing',
   };
 }
 
@@ -76,10 +76,11 @@ export function setFill(state: GameState, level: Level, prismId: string, fill: n
   return { state: next, level: newLevel };
 }
 
-/** Reset to a fresh game for the level (keeps streak). */
+/** Reset to a fresh game for the level (keeps streak). Reset is a player
+ * action, so the beam is resolved immediately. */
 export function resetGame(state: GameState, level: Level): GameState {
   const fresh = createGame(level);
-  return { ...fresh, streak: state.streak };
+  return { ...fresh, streak: state.streak, status: statusFor(level, fresh.beam) };
 }
 
 /** Check whether every target is hit. */

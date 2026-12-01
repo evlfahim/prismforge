@@ -25,18 +25,32 @@ describe('game', () => {
     expect(g.beam.segments.length).toBeGreaterThan(0);
   });
 
-  it('wins when the beam hits the target', () => {
+  it('starts in playing status until a player action resolves the beam', () => {
     const g = createGame(simpleLevel());
-    expect(g.status).toBe('won');
+    expect(g.status).toBe('playing');
     expect(g.beam.hitTargetIds).toContain('t1');
     expect(g.score).toBeGreaterThan(0);
   });
 
-  it('loses when beam misses target', () => {
+  it('resolves to won after a player action', () => {
+    const lvl: Level = {
+      ...simpleLevel(),
+      prisms: [{ id: 'p1', x: 200, y: 100, rotation: 0, shape: 'rectangle', width: 40, height: 40, fill: 0 }],
+    };
+    const g = createGame(lvl);
+    expect(g.status).toBe('playing');
+    const { state } = rotatePrism(g, lvl, 'p1', 0.1);
+    expect(state.status).toBe('won');
+  });
+
+  it('loses when beam misses target after a player action', () => {
     const lvl = simpleLevel();
     lvl.targets = [{ id: 't1', x: 380, y: 20, radius: 5, hit: false }];
+    lvl.prisms = [{ id: 'p1', x: 200, y: 100, rotation: 0, shape: 'rectangle', width: 40, height: 40, fill: 0 }];
     const g = createGame(lvl);
-    expect(g.status).toBe('lost');
+    expect(g.status).toBe('playing');
+    const { state } = rotatePrism(g, lvl, 'p1', 0.1);
+    expect(state.status).toBe('lost');
   });
 
   it('rotatePrism increments moves and refreshes', () => {
